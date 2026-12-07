@@ -1,6 +1,6 @@
 import { z } from 'zod';
-export const visualStyles = ['Ghost','Pulse','Cinematic','Glitch','VHS','Dark Matter','Halation','Orbit','Sepia Film','Camcorder'] as const;
-export const lyricStyles = ['Impact','Highlight','Typewriter','Minimal','Ghost','Captions','Cinema'] as const;
+export const visualStyles = ['Ghost','Pulse','Cinematic','Glitch','VHS','Dark Matter','Halation','Orbit','Sepia Film','Camcorder','Red Glyphs','Silk Web','Black Portal','Blue Nebula','Gold Shards','Haunted Grid'] as const;
+export const lyricStyles = ['Impact','Highlight','Typewriter','Minimal','Ghost','Captions','Cinema','Heat Bloom'] as const;
 export const lyricFontGroups = {
   "Brush, marker & handwriting": [
     [
