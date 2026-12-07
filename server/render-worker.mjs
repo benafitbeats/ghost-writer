@@ -15,7 +15,9 @@ try {
  }
  const p=JSON.parse(await readFile(path.join(dir,'project.json'),'utf8'));
  const artwork=await loadImage(path.join(dir,'artwork')).catch(()=>null);
- const [w,h]=dimensions(p.ratio),canvas=createCanvas(w,h),ctx=canvas.getContext('2d'),fps=30,total=Math.ceil(p.duration*fps);
+ const fast=p.exportQuality==='720p';
+ const [w,h]=dimensions(p.ratio).map(size=>fast?size*2/3:size);
+ const canvas=createCanvas(w,h),ctx=canvas.getContext('2d'),fps=fast?24:30,total=Math.ceil(p.duration*fps);
  await status({status:'rendering',progress:1});
  child=spawn(process.env.FFMPEG_PATH||ffmpegStatic,['-y','-f','rawvideo','-pix_fmt','rgba','-s',`${w}x${h}`,'-r',String(fps),'-i','pipe:0','-i',path.join(dir,'audio'),'-map','0:v:0','-map','1:a:0','-c:v','libx264','-preset','ultrafast','-crf','21','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-t',String(p.duration),'-movflags','+faststart',path.join(dir,'output.mp4')],{windowsHide:true,stdio:['pipe','ignore','pipe']});
  let errors='',pipeError;child.stderr.on('data',d=>{errors=(errors+d).slice(-4000)});child.stdin.on('error',e=>{pipeError=e});
