@@ -7,15 +7,15 @@ import path from 'node:path';
 import os from 'node:os';
 import ffmpeg from 'ffmpeg-static';
 import {drawScene,dimensions} from '../lib/scene.mjs';
-import {projectSchema} from '../lib/model.ts';
+import {projectSchema,visualStyles} from '../lib/model.ts';
 const base={id:'8e8a2620-5855-41f6-8a89-39b269ca7b2a',name:'Render test',duration:1.25,visual:'Ghost',lyricStyle:'Ghost',ratio:'16:9',loop:8,lyrics:[],waveform:[],audioName:'test.wav',updatedAt:Date.now()};
 test('rejects overlapping, negative and out-of-range lyric timestamps',()=>{
  for(const lyrics of [[{id:'1',start:0,end:2,text:'Out of range'}],[{id:'1',start:-1,end:1,text:'Negative'}],[{id:'1',start:0,end:1,text:'First'},{id:'2',start:.5,end:1.2,text:'Overlap'}]])assert.equal(projectSchema.safeParse({...base,lyrics}).success,false);
  assert.equal(projectSchema.safeParse({...base,lyrics:[{id:'1',start:0,end:1,text:'Valid'}]}).success,true);
 });
-test('all six visual scenes return to the same frame at loop boundary',()=>{
+test('all visual scenes return to the same frame at loop boundary',()=>{
  const c=createCanvas(320,180),ctx=c.getContext('2d');
- for(const visual of ['Ghost','Pulse','Cinematic','Glitch','VHS','Dark Matter']){drawScene(ctx,320,180,{...base,visual},0,null);const start=Buffer.from(c.data());drawScene(ctx,320,180,{...base,visual},8,null);assert.deepEqual(Buffer.from(c.data()),start,visual)}
+ for(const visual of visualStyles){drawScene(ctx,320,180,{...base,visual},0,null);const start=Buffer.from(c.data());drawScene(ctx,320,180,{...base,visual},8,null);assert.deepEqual(Buffer.from(c.data()),start,visual)}
 });
 test('real FFmpeg exports have audio, correct dimensions and duration in all ratios',{timeout:120000},async()=>{
  const temp=await mkdtemp(path.join(os.tmpdir(),'ghost-render-test-'));

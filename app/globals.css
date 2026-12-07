@@ -4,6 +4,18 @@
 @font-face{font-family:SpaceMono;src:url('/fonts/spacemono.ttf') format('truetype');font-display:swap}
 @font-face{font-family:Sacramento;src:url('/fonts/sacramento.ttf') format('truetype');font-display:swap}
 @font-face{font-family:Jost;src:url('/fonts/jost.ttf') format('truetype');font-display:swap}
+@font-face{font-family:KaushanScript;src:url('/fonts/kaushanscript.ttf') format('truetype');font-display:swap}
+@font-face{font-family:Kalam;src:url('/fonts/kalam.ttf') format('truetype');font-display:swap}
+@font-face{font-family:PermanentMarker;src:url('/fonts/permanentmarker.ttf') format('truetype');font-display:swap}
+@font-face{font-family:SedgwickAveDisplay;src:url('/fonts/sedgwickavedisplay.ttf') format('truetype');font-display:swap}
+@font-face{font-family:CoveredByYourGrace;src:url('/fonts/coveredbyyourgrace.ttf') format('truetype');font-display:swap}
+@font-face{font-family:RockSalt;src:url('/fonts/rocksalt.ttf') format('truetype');font-display:swap}
+@font-face{font-family:Yellowtail;src:url('/fonts/yellowtail.ttf') format('truetype');font-display:swap}
+@font-face{font-family:Allura;src:url('/fonts/allura.ttf') format('truetype');font-display:swap}
+@font-face{font-family:BebasNeue;src:url('/fonts/bebasneue.ttf') format('truetype');font-display:swap}
+@font-face{font-family:Archivo;src:url('/fonts/archivo.ttf') format('truetype');font-display:swap}
+@font-face{font-family:Sora;src:url('/fonts/sora.ttf') format('truetype');font-display:swap}
+@font-face{font-family:DMSerifDisplay;src:url('/fonts/dmserifdisplay.ttf') format('truetype');font-display:swap}
 .lyric-color{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
 .lyric-color label{display:flex;align-items:center;gap:10px;font-size:12px}
 .lyric-color input{width:38px;height:32px;padding:3px;cursor:pointer}

@@ -5,11 +5,12 @@ import {readFile,writeFile,rename} from 'node:fs/promises';
 import path from 'node:path';
 import {once} from 'node:events';
 import {drawScene,dimensions} from '../lib/scene.mjs';
+import {lyricFontGroups} from '../lib/model.ts';
 const dir=process.argv[2],id=path.basename(dir);
 async function status(value){const temp=path.join(dir,'status.tmp');await writeFile(temp,JSON.stringify({id,...value}));await rename(temp,path.join(dir,'status.json'))}
 let child;
 try {
- for(const font of ['Anton','CaveatBrush','SpaceMono','Sacramento','Jost']){
+ for(const [font] of Object.values(lyricFontGroups).flat()){
   if(!GlobalFonts.registerFromPath(path.join(process.cwd(),'public','fonts',font.toLowerCase()+'.ttf'),font))throw new Error('Could not load lyric font: '+font);
  }
  const p=JSON.parse(await readFile(path.join(dir,'project.json'),'utf8'));
