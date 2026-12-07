@@ -8,7 +8,15 @@ export const projectRepository:ProjectRepository = {
   async remove(id){await del(`ghost:${id}`)}
 };
 export interface TranscriptionProvider {transcribe(audio:Blob,duration:number):Promise<{lyrics:Lyric[];mode:string}>}
-async function response<T>(r:Response):Promise<T>{const body=await r.json();if(!r.ok)throw new Error(body.error||'Request failed. Please try again.');return body}
+async function response<T>(r:Response):Promise<T>{
+  const body=await r.json().catch(()=>null);
+  if(!r.ok||body===null){
+    if(r.status===413)throw new Error('The host rejected the upload as too large. Try an MP3 copy of the track.');
+    if(r.status===504)throw new Error('The host timed out while processing the request. Try a smaller audio file.');
+    throw new Error(body?.error||`The server returned an unexpected response (HTTP ${r.status}).`);
+  }
+  return body;
+}
 export const transcriptionProvider:TranscriptionProvider = {async transcribe(audio,duration){const form=new FormData();form.set('audio',audio,'song.wav');form.set('duration',String(duration));return response(await fetch('/api/transcribe',{method:'POST',body:form}))}};
 export interface RenderProvider {start(project:Project,audio:Blob,artwork:Blob|null):Promise<RenderJob>;status(id:string):Promise<RenderJob>}
 export const renderProvider:RenderProvider={async start(project,audio,artwork){const form=new FormData();form.set('project',JSON.stringify(project));form.set('audio',audio,'audio');if(artwork)form.set('artwork',artwork,'artwork');return response(await fetch('/api/render',{method:'POST',body:form}))},async status(id){return response(await fetch(`/api/render/${id}`))}};
