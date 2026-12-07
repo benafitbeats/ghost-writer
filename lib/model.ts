@@ -69,6 +69,7 @@ export const lyricFontGroups = {
       "SpaceMono",
       "Space Mono"
     ],
+    ["MomsTypewriter", "Mom's Typewriter"],
     [
       "DMSerifDisplay",
       "DM Serif Display"
