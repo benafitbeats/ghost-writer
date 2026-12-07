@@ -1,0 +1,4 @@
+allowBuilds:
+  ffmpeg-static: true
+  sharp: true
+  '@napi-rs/canvas': true
